@@ -24,14 +24,14 @@ PixelCursor is a one-person studio for apps, games and tools. I decide what gets
 
 <img src="assets/stats.svg" width="100%" alt="Stars on public repositories and profile views.">
 
-<a href="https://github.com/DerEndboss?tab=overview">
+<a href="https://github.com/PixelCursor?tab=overview">
   <img src="assets/grind.svg" width="100%" alt="The Grind. The contribution calendar of the last twelve months, redrawn every day.">
 </a>
 
 <p align="center">
   <sub>Every graphic here is plain SVG, drawn by the scripts in this repo. Profile views are counted by a small badge service.<br>
-  Need a break? <a href="https://derendboss.github.io/DerEndboss/">Play Clawd Coin Run</a>.</sub>
-  <img src="https://visitor-badge.laobi.icu/badge?page_id=DerEndboss.profile.20261020.fresh" width="1" height="1" alt="">
+  Need a break? <a href="https://pixelcursor.github.io/PixelCursor/">Play Clawd Coin Run</a>.</sub>
+  <img src="https://visitor-badge.laobi.icu/badge?page_id=PixelCursor.profile.20261222" width="1" height="1" alt="">
 </p>
 
 <p align="center"><sub>Scripts and page code are MIT licensed, see <a href="LICENSE">LICENSE</a>. Logos and app artwork are covered by <a href="ASSETS.md">ASSETS.md</a>.</sub></p>

@@ -17,13 +17,14 @@ from pathlib import Path
 
 from kit import BG, CREAM, DIM, HOT, INK, ORANGE, ROOT, W, Svg, n
 
-OWNER = os.environ.get('PROFILE_OWNER', 'DerEndboss')
+OWNER = os.environ.get('PROFILE_OWNER', 'PixelCursor')
 QUERY = '''query($login:String!) { user(login:$login) {
  repositories(privacy:PUBLIC, ownerAffiliations:OWNER, first:100) { nodes { stargazerCount } }
  contributionsCollection { contributionCalendar {
  totalContributions weeks { contributionDays { contributionCount date } } } } } }'''
 # the view counter: the README loads this badge once per visit, here we only read its number
-COUNTER = 'https://visitor-badge.laobi.icu/badge?page_id=DerEndboss.profile.20261020.fresh'
+COUNTER = 'https://visitor-badge.laobi.icu/badge?page_id=PixelCursor.profile.20261222'
+COUNTED = 137  # views counted before the badge id changed
 CACHE = ROOT / 'assets/stats.json'
 # magenta (a year ago) -> violet -> periwinkle (today), bright enough to read on black
 DATA = [(0, '#f050f0'), (.3, '#c04df0'), (.55, '#8a5cf6'), (.8, '#7c83ff'), (1, '#aeb4ff')]
@@ -47,7 +48,7 @@ def views(previous):
         req = urllib.request.Request(COUNTER, headers={'User-Agent': 'profile-stats'})
         with urllib.request.urlopen(req, timeout=20) as res:
             found = re.findall(r'>([\d,. ]+)</text>', res.read().decode())
-        return max(previous, int(re.sub(r'\D', '', found[-1])))
+        return max(previous, COUNTED + int(re.sub(r'\D', '', found[-1])))
     except Exception as err:  # the profile must not break because a badge service is down
         print('view counter not reachable:', err)
         return previous
