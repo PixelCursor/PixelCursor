@@ -11,6 +11,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
       contents: write   # only this job pushes the redrawn artwork
     steps:
@@ -22,7 +23,7 @@ jobs:
         run: python3 scripts/update_stats.py
       - name: Save updated artwork
         run: |
-          git add assets/grind.svg assets/stats.svg assets/stats.json
+          git add assets/grind.svg assets/stats.svg assets/narrow/grind.svg assets/narrow/stats.svg assets/stats.json
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

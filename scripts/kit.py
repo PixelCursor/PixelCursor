@@ -10,6 +10,7 @@ Everything is plain SVG + CSS animation (no scripts): GitHub renders it as an im
 import base64
 import json
 import re
+from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -20,6 +21,7 @@ HAND_W, HAND_H = 476.288, 401.868
 HAND_HOT = (0.0313, 0.0741)  # fingertip, as a fraction of width / height
 
 W = 830  # the width GitHub gives a profile README on a desktop screen
+NARROW = 430  # the cut for phones and tablets, where the README is only 300 to 430 px wide
 
 # PixelCursor: near-black ground, dots that carry magenta -> violet -> periwinkle
 BG, INK, DIM, FAINT, EDGE = '#07070a', '#ececf2', '#9a9ab2', '#5d5d74', '#1e1e2a'
@@ -48,6 +50,7 @@ class Svg:
         self.glyphs, self.count, self.rules = set(), 0, {}
         self.uses_sheet = self.uses_hand = False
         self.pad = (0, 0)  # transparent margin left / right of the drawing
+        self.still = 0  # the second shown, frozen, to people who ask for reduced motion
 
     def uid(self, prefix='i'):
         self.count += 1
@@ -171,8 +174,12 @@ class Svg:
         full, body = self.w + left + right, ''.join(self.body)
         if left:
             body = f'<g transform="translate({left} 0)">{body}</g>'
-        return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{full}" height="{self.h}" viewBox="0 0 {full} {self.h}" role="img" aria-label="{self.label}">'
-                f'<style>{"".join(self.css)}</style><defs>{"".join(defs)}</defs>{body}</svg>')
+        # reduced motion: pause every animation at second `still`; inline delays carry --t for that
+        body = re.sub(r'style="animation-delay:([-\d.]+)s"', r'style="animation-delay:calc(var(--t,0s) + \1s)"', body)
+        calm = (f'@media (prefers-reduced-motion:reduce){{svg{{--t:-{n(self.still)}s}}*{{animation-play-state:paused!important}}'
+                ':not([style]){animation-delay:var(--t,0s)!important}.moving{display:none}}')
+        return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{full}" height="{self.h}" viewBox="0 0 {full} {self.h}" role="img" aria-label="{escape(self.label)}">'
+                f'<style>{"".join(self.css)}{calm}</style><defs>{"".join(defs)}</defs>{body}</svg>')
 
     def save(self, rel):
         path = ROOT / rel
