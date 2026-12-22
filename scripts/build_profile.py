@@ -393,7 +393,7 @@ def m_chat(s):
 
 # (file, name, two lines for the wide tile, host, motif, name and tagline for the phone tile)
 TILES = [
-    ('workstation', 'Workstation', ['25 tools in one place: algorithm', 'visualizers, math, crypto, games.'], 'workstation.pixel-cursor.com', m_sort, ['Workstation'], '25 tools in one'),
+    ('workstation', 'Workstation', ['26 tools in one place: algorithm', 'visualizers, math, crypto, games.'], 'workstation.pixel-cursor.com', m_sort, ['Workstation'], '26 tools in one'),
     ('relentchess', 'RelentChess', ['Stockfish in your browser:', 'analysis, game review, puzzles.'], 'relentchess.pixel-cursor.com', m_chess, ['RelentChess'], 'chess + Stockfish'),
     ('drinkbro', 'DrinkBro', ['Hydration tracker with water', 'that moves. Web and Android.'], 'drinkbro.pixel-cursor.com', m_water, ['DrinkBro'], 'drink more water'),
     ('iagree', 'I Have Read and Agree', ['A game about the fine print.', '20 forms, 20 dark patterns.'], 'iagree.pixel-cursor.com', m_agree, ['I Have Read', 'and Agree'], 'dark pattern game'),
