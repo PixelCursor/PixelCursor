@@ -4,4 +4,6 @@
 - **Pixel hand:** the PixelCursor mark, own work (`scripts/hand.svg`).
 - **Clawd:** the Claude Code mascot belongs to Anthropic. The sprites in `docs/assets/clawd.png` are used as fan art. This profile is not affiliated with or endorsed by Anthropic.
 
-How the graphics are made: `python3 scripts/build_profile.py` draws the hero, the session and the tiles. `scripts/update_stats.py` redraws the contribution calendar once a day through GitHub Actions. Both use `scripts/kit.py` and only the Python standard library.
+How the graphics are made: `python3 scripts/build_profile.py` draws the hero, the session and the tiles. `scripts/update_stats.py` redraws the contribution calendar and the counters once a day through GitHub Actions. Both use `scripts/kit.py` and only the Python standard library.
+
+Every graphic exists twice: the wide cut in `assets/` and a cut with larger type in `assets/narrow/`, which the README shows on phones and tablets. With reduced motion switched on, the animations hold still on a finished frame.
